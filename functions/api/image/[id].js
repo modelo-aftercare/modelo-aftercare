@@ -1,0 +1,1 @@
+export async function onRequestGet({env,params}){const row=await env.DB.prepare('SELECT mime,data FROM assets WHERE id=?').bind(String(params.id)).first();if(!row)return new Response('Not found',{status:404});return new Response(row.data,{headers:{'Content-Type':row.mime,'Cache-Control':'public, max-age=3600','X-Content-Type-Options':'nosniff'}})}

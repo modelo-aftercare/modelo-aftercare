@@ -1,0 +1,2 @@
+import {json,requireAuth,parseCookies,sha256} from '../_shared.js';
+export async function onRequestPost(context){const a=await requireAuth(context,true);if(!a)return json({error:'인증이 필요합니다.'},401);const token=parseCookies(context.request)['__Host-modelo_admin'];if(token)await context.env.DB.prepare('DELETE FROM sessions WHERE token_hash=?').bind(await sha256(token)).run();return json({ok:true},200,{'Set-Cookie':'__Host-modelo_admin=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Strict'})}
